@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Rewatch Next Up</title>
+</head>
+<body>
+<div id="rewatchNextUpConfigurationPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-button,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <form id="rewatchNextUpConfigurationForm">
+                <div class="checkboxContainer">
+                    <label class="emby-checkbox-label">
+                        <input id="continueFromLatestRewatchPosition" type="checkbox" is="emby-checkbox">
+                        <span>Continue Next Up from the latest rewatch position</span>
+                    </label>
+                    <div class="fieldDescription">When enabled, Next Up uses the most recently played episode as the rewatch cursor. If that episode is before the furthest played episode, the next available episode in season and episode order is shown, even if it is already marked played. This applies to all clients, including clients that request rewatching to be off. Watched and resume state are not changed.</div>
+                </div>
+                <div>
+                    <button is="emby-button" type="submit" class="raised button-submit block">
+                        <span>Save</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script type="text/javascript">
+        var RewatchNextUpConfig = {
+            pluginUniqueId: 'a3520f75-7cfe-49e0-9b30-a3c108a5a4ce'
+        };
+
+        document.querySelector('#rewatchNextUpConfigurationPage')
+            .addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(RewatchNextUpConfig.pluginUniqueId).then(function (config) {
+                    document.querySelector('#continueFromLatestRewatchPosition').checked = config.ContinueFromLatestRewatchPosition === true;
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+        document.querySelector('#rewatchNextUpConfigurationForm')
+            .addEventListener('submit', function (event) {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(RewatchNextUpConfig.pluginUniqueId).then(function (config) {
+                    config.ContinueFromLatestRewatchPosition = document.querySelector('#continueFromLatestRewatchPosition').checked;
+                    ApiClient.updatePluginConfiguration(RewatchNextUpConfig.pluginUniqueId, config).then(function (result) {
+                        Dashboard.processPluginConfigurationUpdateResult(result);
+                    });
+                });
+                event.preventDefault();
+                return false;
+            });
+    </script>
+</div>
+</body>
+</html>

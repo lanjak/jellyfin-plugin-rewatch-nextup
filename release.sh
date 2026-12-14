@@ -4,7 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 V=$1 ABI=$2 NOTES=$3
-REPO=lanjak/jellyfin-plugin-rewatch-nextup
+REPO=${REWATCH_NEXT_UP_REPO:-lanjak/jellyfin-plugin-rewatch-nextup}
+PUSH_REMOTE=${REWATCH_NEXT_UP_REMOTE:-origin}
 ZIP=rewatch-nextup_$V.zip
 
 python3 - "$V" "$ABI" <<'EOF'
@@ -34,7 +35,7 @@ manifest[0]["versions"] = [{"version": v, "changelog": notes, "targetAbi": abi, 
 json.dump(manifest, open("manifest.json", "w"), indent=2)
 EOF
 
-gh release create "v$V" "$ZIP" --repo "$REPO" --title "v$V" --notes "$NOTES"
+gh release create "v$V" "$ZIP" --repo "$REPO" --target "$(git rev-parse HEAD)" --title "v$V" --notes "$NOTES"
 git add manifest.json meta.json
 git commit -q -m "Release v$V"
-git push -q
+git push -q "$PUSH_REMOTE" "HEAD:refs/heads/$(git branch --show-current)"

@@ -2,8 +2,8 @@
   {
     "guid": "a3520f75-7cfe-49e0-9b30-a3c108a5a4ce",
     "name": "Rewatch Next Up",
-    "description": "Shows the next episode of series you are rewatching in Next Up, on every client.",
-    "overview": "Rewatching in Next Up for all clients",
+    "description": "Continues Next Up from the latest rewatch position when enabled.",
+    "overview": "Continue Next Up from the latest rewatch position",
     "owner": "lanjak",
     "category": "General",
     "versions": [
